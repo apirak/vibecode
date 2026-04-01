@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="th">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Apirak Portfolio</title>
+	<meta name="description" content="Portfolio ของ Apirak UX Designer ที่เน้นการแก้ปัญหาผู้ใช้ด้วยกระบวนการคิดที่ชัดเจน">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			--bg: #f3f2ee;
+			--paper: #fbfaf7;
+			--ink: #1f2321;
+			--ink-soft: #505651;
+			--accent: #5d775f;
+			--accent-2: #a8ba99;
+			--line: #d5d4cd;
+			--ok: #2f6b45;
+			--radius-lg: 22px;
+			--radius-md: 14px;
+			--shadow: 0 10px 25px rgba(16, 34, 54, 0.08);
+			--space-1: 8px;
+			--space-2: 16px;
+			--space-3: 24px;
+			--space-4: 32px;
+			--space-5: 48px;
+			--space-6: 64px;
+			--max: 1120px;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		html {
+			scroll-behavior: smooth;
+		}
+
+		body {
+			margin: 0;
+			color: var(--ink);
+			font-family: "Kanit", sans-serif;
+			background:
+				radial-gradient(circle at 8% 10%, #e8e7df 0%, transparent 42%),
+				radial-gradient(circle at 92% 20%, #dde3d8 0%, transparent 36%),
+				linear-gradient(180deg, #f1f0eb 0%, #faf9f6 46%, #f3f2ee 100%);
+			line-height: 1.6;
+		}
+
+		.bg-shape {
+			position: fixed;
+			z-index: -1;
+			border-radius: 999px;
+			filter: blur(14px);
+			opacity: 0.55;
+			pointer-events: none;
+		}
+
+		.shape-a {
+			width: 280px;
+			height: 280px;
+			background: #d8ddd4;
+			top: -80px;
+			right: -80px;
+		}
+
+		.shape-b {
+			width: 240px;
+			height: 240px;
+			background: #e2e0d7;
+			bottom: 10%;
+			left: -90px;
+		}
+
+		.container {
+			width: min(100% - 40px, var(--max));
+			margin: 0 auto;
+		}
+
+		.section {
+			padding: var(--space-6) 0;
+		}
+
+		.topbar {
+			position: sticky;
+			top: 0;
+			z-index: 100;
+			backdrop-filter: blur(8px);
+			background: rgba(247, 246, 241, 0.88);
+			border-bottom: 1px solid var(--line);
+		}
+
+		.topbar .container {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			min-height: 74px;
+		}
+
+		.logo {
+			margin: 0;
+			font-family: "Space Grotesk", sans-serif;
+			letter-spacing: 0.02em;
+			font-size: 1.1rem;
+		}
+
+		nav {
+			display: flex;
+			gap: var(--space-2);
+		}
+
+		nav a {
+			text-decoration: none;
+			color: var(--ink-soft);
+			font-weight: 500;
+			padding: 8px 14px;
+			border-radius: 999px;
+			transition: all 220ms ease;
+		}
+
+		nav a.active,
+		nav a:hover,
+		nav a:focus-visible {
+			color: var(--ink);
+			background: #e7e9e2;
+			outline: none;
+		}
+
+		.hero {
+			display: grid;
+			grid-template-columns: 1.2fr 0.8fr;
+			gap: var(--space-4);
+			align-items: center;
+			min-height: calc(100vh - 75px);
+			padding-top: var(--space-5);
+		}
+
+		.tag {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			background: #e6e9e1;
+			color: #445a47;
+			border-radius: 999px;
+			padding: 6px 14px;
+			font-size: 0.95rem;
+			margin-bottom: var(--space-2);
+		}
+
+		h1,
+		h2,
+		h3 {
+			font-family: "Space Grotesk", "Kanit", sans-serif;
+			line-height: 1.1;
+			margin: 0;
+		}
+
+		h1 {
+			font-size: clamp(2.25rem, 6vw, 4rem);
+			max-width: 14ch;
+			margin-bottom: var(--space-2);
+		}
+
+		.lead {
+			margin: 0;
+			font-size: clamp(1rem, 2vw, 1.2rem);
+			color: var(--ink-soft);
+			max-width: 58ch;
+		}
+
+		.quote {
+			margin-top: var(--space-3);
+			border-left: 4px solid var(--accent);
+			padding-left: var(--space-2);
+			font-size: 1.05rem;
+			color: var(--ink);
+		}
+
+		.cta-row {
+			margin-top: var(--space-3);
+			display: flex;
+			flex-wrap: wrap;
+			gap: var(--space-2);
+		}
+
+		.btn {
+			border: 2px solid transparent;
+			text-decoration: none;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 10px;
+			border-radius: 999px;
+			padding: 11px 20px;
+			font-weight: 500;
+			transition: transform 180ms ease, box-shadow 220ms ease, background 220ms ease;
+		}
+
+		.btn:hover,
+		.btn:focus-visible {
+			transform: translateY(-2px);
+			box-shadow: var(--shadow);
+			outline: none;
+		}
+
+		.btn-primary {
+			background: var(--accent);
+			color: #fff;
+		}
+
+		.btn-secondary {
+			color: var(--ink);
+			border-color: #bdc9b8;
+			background: #f3f5f1;
+		}
+
+		.hero-card {
+			background: linear-gradient(160deg, #eef1ea, #f8f7f3);
+			border: 1px solid var(--line);
+			border-radius: var(--radius-lg);
+			padding: var(--space-4);
+			box-shadow: var(--shadow);
+			position: relative;
+			overflow: hidden;
+		}
+
+		.hero-card .emoji {
+			font-size: clamp(4rem, 12vw, 7rem);
+			line-height: 1;
+			margin-bottom: 12px;
+			display: block;
+		}
+
+		.hero-card h2 {
+			font-size: clamp(1.3rem, 2.6vw, 2rem);
+			margin-bottom: 10px;
+		}
+
+		.chips {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+			margin-top: var(--space-2);
+		}
+
+		.chip {
+			padding: 6px 12px;
+			background: #fff;
+			border-radius: 999px;
+			border: 1px solid #ced6c8;
+			font-size: 0.9rem;
+		}
+
+		.metrics {
+			margin-top: var(--space-5);
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--space-2);
+		}
+
+		.metric {
+			background: var(--paper);
+			border: 1px solid var(--line);
+			border-radius: var(--radius-md);
+			padding: var(--space-2);
+		}
+
+		.metric strong {
+			font-family: "Space Grotesk", sans-serif;
+			font-size: 1.5rem;
+			display: block;
+			margin-bottom: 4px;
+		}
+
+		.section-head {
+			margin-bottom: var(--space-4);
+			max-width: 68ch;
+		}
+
+		.section-head p {
+			margin-top: var(--space-2);
+			color: var(--ink-soft);
+		}
+
+		.work-grid {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--space-2);
+			margin-bottom: var(--space-4);
+		}
+
+		.work-card {
+			background: var(--paper);
+			border: 1px solid var(--line);
+			border-radius: var(--radius-md);
+			padding: var(--space-3);
+			text-decoration: none;
+			color: inherit;
+			display: block;
+			transition: transform 180ms ease, box-shadow 220ms ease;
+		}
+
+		.work-card:hover,
+		.work-card:focus-visible {
+			transform: translateY(-4px);
+			box-shadow: var(--shadow);
+			outline: none;
+		}
+
+		.work-card small {
+			color: #4f6752;
+			font-weight: 500;
+		}
+
+		.work-card h3 {
+			margin: 8px 0;
+			font-size: 1.25rem;
+		}
+
+		.case-list {
+			display: grid;
+			gap: var(--space-3);
+		}
+
+		.case {
+			background: var(--paper);
+			border: 1px solid var(--line);
+			border-radius: var(--radius-lg);
+			padding: var(--space-4);
+		}
+
+		.case h3 {
+			margin-bottom: 6px;
+			font-size: 1.6rem;
+		}
+
+		.meta {
+			color: var(--ink-soft);
+			font-size: 0.95rem;
+			margin-bottom: var(--space-2);
+		}
+
+		.columns {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--space-2);
+		}
+
+		.block {
+			border-top: 1px dashed #cfd1c8;
+			padding-top: var(--space-2);
+		}
+
+		.block h4 {
+			margin: 0 0 8px;
+			font-size: 1rem;
+			color: #4a5f4d;
+		}
+
+		.contact-wrap {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: var(--space-3);
+			align-items: start;
+		}
+
+		.panel {
+			background: var(--paper);
+			border: 1px solid var(--line);
+			border-radius: var(--radius-lg);
+			padding: var(--space-3);
+		}
+
+		.link-list {
+			display: grid;
+			gap: 10px;
+		}
+
+		.link-list a {
+			color: var(--ink);
+			text-decoration: none;
+			padding: 10px 12px;
+			border-radius: 10px;
+			border: 1px solid #d5d8d1;
+			background: #f7f8f4;
+			transition: background 160ms ease;
+		}
+
+		.link-list a:hover,
+		.link-list a:focus-visible {
+			background: #ebefe7;
+			outline: none;
+		}
+
+		form {
+			display: grid;
+			gap: 12px;
+		}
+
+		label {
+			font-size: 0.95rem;
+			color: var(--ink-soft);
+			display: block;
+			margin-bottom: 4px;
+		}
+
+		input,
+		select,
+		textarea {
+			width: 100%;
+			border: 1px solid #cfd3cb;
+			border-radius: 12px;
+			padding: 10px 12px;
+			font: inherit;
+			background: #fff;
+			color: var(--ink);
+		}
+
+		input:focus,
+		select:focus,
+		textarea:focus {
+			border-color: var(--accent);
+			outline: 2px solid rgba(93, 119, 95, 0.24);
+			outline-offset: 1px;
+		}
+
+		textarea {
+			min-height: 120px;
+			resize: vertical;
+		}
+
+		.form-note {
+			margin: 0;
+			color: var(--ok);
+			min-height: 24px;
+			font-size: 0.95rem;
+		}
+
+		footer {
+			padding: var(--space-4) 0 var(--space-5);
+			color: var(--ink-soft);
+			font-size: 0.95rem;
+			text-align: center;
+		}
+
+		.reveal {
+			opacity: 0;
+			transform: translateY(16px);
+			transition: opacity 500ms ease, transform 500ms ease;
+		}
+
+		.reveal.visible {
+			opacity: 1;
+			transform: translateY(0);
+		}
+
+		@media (max-width: 980px) {
+			.hero,
+			.contact-wrap {
+				grid-template-columns: 1fr;
+			}
+
+			.work-grid {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+
+			.metrics {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+		}
+
+		@media (max-width: 680px) {
+			.topbar .container {
+				min-height: 66px;
+			}
+
+			nav {
+				gap: 6px;
+			}
+
+			nav a {
+				padding: 7px 10px;
+				font-size: 0.9rem;
+			}
+
+			.section {
+				padding: var(--space-5) 0;
+			}
+
+			.metrics,
+			.work-grid,
+			.columns {
+				grid-template-columns: 1fr;
+			}
+		}
+	</style>
+</head>
+<body>
+	<div class="bg-shape shape-a" aria-hidden="true"></div>
+	<div class="bg-shape shape-b" aria-hidden="true"></div>
+
+	<header class="topbar">
+		<div class="container">
+			<p class="logo">Apirak Portfolio</p>
+			<nav aria-label="Main Navigation">
+				<a href="#home" class="active">Home</a>
+				<a href="#work">Work</a>
+				<a href="#contact">Contact</a>
+			</nav>
+		</div>
+	</header>
+
+	<main>
+		<section id="home" class="section container hero">
+			<div class="reveal">
+				<span class="tag">UX Designer + Problem Solver</span>
+				<h1>Welcome to Apirak's Portfolio</h1>
+				<p class="lead">
+					ผมคือ Apirak นักออกแบบ UX ที่ชอบทำสิ่งที่ "ใช้งานง่าย" ก่อน "ทำให้สวย" เสมอ
+					และเชื่อว่าดีไซน์ที่ดีต้องช่วยทั้งผู้ใช้และธุรกิจพร้อมกัน
+				</p>
+				<p class="quote">"เรื่องงานไว้ก่อน เพราะการนอนเป็นเรื่องใหญ่"</p>
+
+				<div class="cta-row">
+					<a class="btn btn-primary" href="#work">ดูผลงาน</a>
+					<a class="btn btn-secondary" href="#contact">คุยงาน</a>
+				</div>
+
+				<div class="metrics">
+					<article class="metric">
+						<strong>SET / True / OpenDream</strong>
+						<span>องค์กรที่เคยร่วมงาน</span>
+					</article>
+					<article class="metric">
+						<strong>4 ทักษะชีวิต</strong>
+						<span>มีลูก 2 คน, เลี้ยงหมาเป็น, ทำ Figma ได้นิดหน่อย, เขียนโปรแกรมเป็นงานอดิเรก</span>
+					</article>
+					<article class="metric">
+						<strong>Feedback จริงใจ</strong>
+						<span>เข้าใจ Requirement เร็ว, งานยากก็พาไปจนจบได้</span>
+					</article>
+				</div>
+			</div>
+
+			<aside class="hero-card reveal" aria-label="Experience Summary">
+				<span class="emoji" aria-hidden="true">🧠🐶✨</span>
+				<h2>From messy requirements to clear flows</h2>
+				<p>
+					จุดเด่นของผมคือการแปลงโจทย์ที่คลุมเครือให้เป็น flow ที่ทีมทำงานต่อได้ทันที
+					ทั้งในมุมผู้ใช้งาน, เทคโนโลยี, และเวลาในโปรเจกต์จริง
+				</p>
+				<div class="chips" aria-label="Skills">
+					<span class="chip">UX Research</span>
+					<span class="chip">User Flow</span>
+					<span class="chip">Wireframing</span>
+					<span class="chip">Prototyping</span>
+					<span class="chip">Front-end Hobby Coding</span>
+				</div>
+			</aside>
+		</section>
+
+		<section id="work" class="section container">
+			<div class="section-head reveal">
+				<h2>Selected Work</h2>
+				<p>
+					โครงเล่าเคสนี้ออกแบบให้คนอ่านเห็นกระบวนการคิดครบ: Context, Problem, Process, Solution, Impact และ Reflection
+				</p>
+			</div>
+
+			<div class="work-grid reveal">
+				<a class="work-card" href="#case-signup">
+					<small>Case 1</small>
+					<h3>Membership Signup Flow</h3>
+					<p>ลดขั้นตอนสมัครสมาชิกเพื่อเพิ่ม conversion ในช่วง onboarding</p>
+				</a>
+				<a class="work-card" href="#case-checkout">
+					<small>Case 2</small>
+					<h3>Mobile Checkout</h3>
+					<p>แก้ pain point หน้า checkout บนมือถือให้จ่ายเงินเสร็จง่ายขึ้น</p>
+				</a>
+				<a class="work-card" href="#case-dashboard">
+					<small>Case 3</small>
+					<h3>Internal Dashboard</h3>
+					<p>ทำ dashboard ให้ทีมอ่านเร็ว ตัดสินใจได้ไว และลดงานซ้ำซ้อน</p>
+				</a>
+			</div>
+
+			<div class="case-list">
+				<article class="case reveal" id="case-signup">
+					<h3>Case 1: Membership Signup</h3>
+					<p class="meta">Role: UX Designer | Focus: Conversion + Simplicity</p>
+					<div class="columns">
+						<section class="block">
+							<h4>Context</h4>
+							<p>แพลตฟอร์มมีผู้ใช้เข้าหน้าสมัครสูง แต่หลายคนหลุดก่อนสร้างบัญชีสำเร็จ</p>
+						</section>
+						<section class="block">
+							<h4>Problem</h4>
+							<p>ฟอร์มยาวเกินจำเป็น มีจุดที่ผู้ใช้ไม่เข้าใจว่าต้องกรอกอะไร</p>
+						</section>
+						<section class="block">
+							<h4>Process</h4>
+							<p>Research -> Insight -> Wireframe -> Prototype -> Test กับผู้ใช้กลุ่มหลัก</p>
+						</section>
+						<section class="block">
+							<h4>Solution + Impact</h4>
+							<p>จัดกลุ่มข้อมูลใหม่, ลด field ที่ไม่จำเป็น และเพิ่ม progress cue เพื่อให้ completion ดีขึ้น</p>
+						</section>
+					</div>
+				</article>
+
+				<article class="case reveal" id="case-checkout">
+					<h3>Case 2: Mobile Checkout</h3>
+					<p class="meta">Role: UX Designer | Focus: Task Success + Confidence</p>
+					<div class="columns">
+						<section class="block">
+							<h4>Context</h4>
+							<p>ผู้ใช้จำนวนมากสั่งซื้อผ่านมือถือ แต่ drop ก่อนจ่ายเงินจริงในขั้นสุดท้าย</p>
+						</section>
+						<section class="block">
+							<h4>Problem</h4>
+							<p>ข้อมูลราคาและค่าจัดส่งอ่านยาก ปุ่มยืนยันไม่ชัดในบางจอ</p>
+						</section>
+						<section class="block">
+							<h4>Process</h4>
+							<p>ทำ flow audit, สร้าง prototype หลายแบบ แล้วทดสอบเวลาทำ task จริง</p>
+						</section>
+						<section class="block">
+							<h4>Solution + Impact</h4>
+							<p>ปรับ hierarchy ข้อมูลและตำแหน่ง CTA ทำให้การชำระเงินจบได้ลื่นขึ้น</p>
+						</section>
+					</div>
+				</article>
+
+				<article class="case reveal" id="case-dashboard">
+					<h3>Case 3: Internal Dashboard</h3>
+					<p class="meta">Role: UX Designer | Focus: Information Clarity</p>
+					<div class="columns">
+						<section class="block">
+							<h4>Context</h4>
+							<p>ทีมภายในใช้ dashboard เดิมที่ข้อมูลเยอะเกินไปจนหาสิ่งสำคัญไม่เจอ</p>
+						</section>
+						<section class="block">
+							<h4>Problem</h4>
+							<p>visual hierarchy ไม่ชัด และ pattern การใช้งานไม่สอดคล้องกัน</p>
+						</section>
+						<section class="block">
+							<h4>Process</h4>
+							<p>สัมภาษณ์ผู้ใช้ภายใน, จัด priority ของข้อมูล, ออกแบบ layout ใหม่ แล้วทดลองใช้</p>
+						</section>
+						<section class="block">
+							<h4>Solution + Impact</h4>
+							<p>ทำโครงข้อมูลใหม่และออกแบบ component ซ้ำใช้ได้ ช่วยให้ทีมอ่านสถานะได้เร็วขึ้น</p>
+						</section>
+					</div>
+				</article>
+			</div>
+		</section>
+
+		<section id="contact" class="section container">
+			<div class="section-head reveal">
+				<h2>Contact</h2>
+				<p>ถ้าคุณมีปัญหาที่ผู้ใช้บ่นอยู่บ่อยๆ มาลองแก้ด้วยกัน</p>
+			</div>
+
+			<div class="contact-wrap">
+				<section class="panel reveal" aria-labelledby="contact-links-title">
+					<h3 id="contact-links-title">ช่องทางติดต่อ</h3>
+					<div class="link-list">
+						<a href="mailto:apirakb@gmail.com">Email: apirakb@gmail.com</a>
+						<a href="https://www.linkedin.com/in/apirak/" target="_blank" rel="noopener noreferrer">LinkedIn: /in/apirak</a>
+					</div>
+					<p>
+						Apirak Panatkool<br>
+						เปิดรับงานด้าน UX Audit, Product Design และ Workshop
+					</p>
+					<a class="btn btn-secondary" href="#work">กลับไปดูผลงาน</a>
+				</section>
+
+				<section class="panel reveal" aria-labelledby="contact-form-title">
+					<h3 id="contact-form-title">ส่งข้อความหา Apirak</h3>
+					<form id="contact-form" novalidate>
+						<div>
+							<label for="name">ชื่อ</label>
+							<input id="name" name="name" type="text" autocomplete="name" required>
+						</div>
+						<div>
+							<label for="email">อีเมล</label>
+							<input id="email" name="email" type="email" autocomplete="email" required>
+						</div>
+						<div>
+							<label for="work-type">ประเภทงาน</label>
+							<select id="work-type" name="workType" required>
+								<option value="">เลือกประเภทงาน</option>
+								<option>UX Audit</option>
+								<option>Product Design</option>
+								<option>Workshop</option>
+							</select>
+						</div>
+						<div>
+							<label for="message">รายละเอียดสั้นๆ</label>
+							<textarea id="message" name="message" required></textarea>
+						</div>
+						<button class="btn btn-primary" type="submit">ส่งข้อความหา Apirak</button>
+						<p class="form-note" id="form-note" aria-live="polite"></p>
+					</form>
+				</section>
+			</div>
+		</section>
+	</main>
+
+	<footer>
+		Designed with clarity, care, and enough sleep. © 2026 Apirak
+	</footer>
+
+	<script>
+		const navLinks = Array.from(document.querySelectorAll("nav a"));
+		const sections = Array.from(document.querySelectorAll("main section[id]"));
+
+		const highlightNav = () => {
+			const current = sections.find((section) => {
+				const rect = section.getBoundingClientRect();
+				return rect.top <= 120 && rect.bottom >= 120;
+			});
+
+			navLinks.forEach((link) => {
+				const selected = current && link.getAttribute("href") === `#${current.id}`;
+				link.classList.toggle("active", Boolean(selected));
+			});
+		};
+
+		document.addEventListener("scroll", highlightNav, { passive: true });
+		highlightNav();
+
+		const revealItems = document.querySelectorAll(".reveal");
+		const revealObserver = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((entry) => {
+					if (entry.isIntersecting) {
+						entry.target.classList.add("visible");
+						revealObserver.unobserve(entry.target);
+					}
+				});
+			},
+			{ threshold: 0.2 }
+		);
+		revealItems.forEach((item) => revealObserver.observe(item));
+
+		const form = document.getElementById("contact-form");
+		const note = document.getElementById("form-note");
+
+		form.addEventListener("submit", (event) => {
+			event.preventDefault();
+			if (!form.checkValidity()) {
+				note.textContent = "กรอกข้อมูลให้ครบก่อนส่งข้อความ";
+				return;
+			}
+
+			const formData = new FormData(form);
+			const subject = encodeURIComponent(`Portfolio Contact - ${formData.get("workType")}`);
+			const body = encodeURIComponent(
+				`ชื่อ: ${formData.get("name")}\n` +
+				`อีเมล: ${formData.get("email")}\n` +
+				`ประเภทงาน: ${formData.get("workType")}\n\n` +
+				`${formData.get("message")}`
+			);
+
+			window.location.href = `mailto:apirakb@gmail.com?subject=${subject}&body=${body}`;
+			note.textContent = "เปิดอีเมลให้แล้ว ขอบคุณที่ติดต่อครับ";
+			form.reset();
+		});
+	</script>
+</body>
+</html>
